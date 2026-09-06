@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Everyaction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,300;0,400;0,600;0,900;1,100;1,300&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #333333; }
+
+  .page {
+    position: sticky;
+    top: 0;
+    width: 1920px;
+    overflow: hidden;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(48px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUpRotNeg15 {
+    from { opacity: 0; transform: translateY(48px) rotate(-15deg); }
+    to   { opacity: 1; transform: translateY(0) rotate(-15deg); }
+  }
+  @keyframes fadeInUpRotPos15 {
+    from { opacity: 0; transform: translateY(48px) rotate(15deg); }
+    to   { opacity: 1; transform: translateY(0) rotate(15deg); }
+  }
+  .fade-in { animation: fadeInUp 2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .fade-in-rot-neg { animation: fadeInUpRotNeg15 2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .fade-in-rot-pos { animation: fadeInUpRotPos15 2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  /* driven directly by scroll position as each page slides in, not by a timer */
+  .scroll-reveal { opacity: 0; transform: translateY(48px); }
+
+  @property --glow-rx {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 40%;
+  }
+  @property --glow-ry {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 68%;
+  }
+  @keyframes glowBreathe {
+    0%, 100% { --glow-rx: 40%; --glow-ry: 68%; }
+    50%      { --glow-rx: 52%; --glow-ry: 86%; }
+  }
+  .glow-anim {
+    --glow-rx: 40%;
+    --glow-ry: 68%;
+    background: radial-gradient(ellipse var(--glow-rx) var(--glow-ry) at 50% 100%, #36655A 0%, rgba(54, 101, 90, 0) 100%);
+    animation: glowBreathe 5s ease-in-out infinite;
+  }
+
+  /* currency picker */
+  .currency-picker { position: absolute; }
+  .currency-trigger {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    color: #F5F5F5;
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+  .trigger-flag, .option-flag {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+  }
+  .currency-list {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background: #1A1A1A;
+    border-radius: 16px;
+    overflow-y: auto;
+    max-height: 460px;
+    width: 300px;
+    z-index: 20;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+  .currency-list[hidden] { display: none; }
+  .currency-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #F5F5F5;
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+  .currency-list li:hover { background: rgba(255, 255, 255, 0.08); }
+</style>
+</head>
+<body>
+
+<div style="width: 1920px; position: relative">
+
+  <div class="page" style="height: 1339px; background: #333333">
+    <div class="fade-in" style="width: 1920px; height: 898px; left: 0px; top: 88px; position: absolute; background: radial-gradient(ellipse 45% 70% at 50% 100%, rgba(150, 59, 71, 0.50) 0%, rgba(150, 59, 71, 0) 100%)"></div>
+    <div class="fade-in" style="width: 1320px; height: 384px; left: 300px; top: 88px; position: absolute; text-align: center"><span style="color: rgba(255, 255, 255, 0.95); font-size: 140px; font-family: Inter; font-weight: 300; line-height: 117.60px; letter-spacing: 2.80px; word-wrap: break-word">Your</span><span style="color: rgba(255, 255, 255, 0.95); font-size: 140px; font-family: Inter; font-weight: 600; line-height: 117.60px; letter-spacing: 2.80px; word-wrap: break-word"> </span><span style="color: rgba(255, 255, 255, 0.95); font-size: 140px; font-family: Inter; font-weight: 300; line-height: 117.60px; letter-spacing: 2.80px; word-wrap: break-word">Money,<br/></span><span style="color: rgba(255, 255, 255, 0.95); font-size: 140px; font-family: Inter; font-style: italic; font-weight: 300; line-height: 117.60px; letter-spacing: 2.80px; word-wrap: break-word">Beyond</span><span style="color: rgba(255, 255, 255, 0.95); font-size: 140px; font-family: Inter; font-weight: 300; line-height: 117.60px; letter-spacing: 2.80px; word-wrap: break-word"> Borders</span></div>
+    <div class="fade-in" style="width: 38px; height: 95px; left: 1794px; top: 1136px; position: absolute; background: #D9D9D9"></div>
+    <img class="fade-in-rot-neg" style="width: 526px; height: 855px; left: 288px; top: 749.14px; position: absolute; transform-origin: top left" src="https://i.ibb.co/cSYD6prX/Frame-16-4.png" />
+    <img class="fade-in" style="width: 526px; height: 854px; left: 696px; top: 547px; position: absolute" src="https://i.ibb.co/DH3HGZVt/Frame-16-3.png" />
+    <img class="fade-in-rot-pos" style="width: 526px; height: 859px; left: 1157.33px; top: 637px; position: absolute; transform-origin: top left" src="https://i.ibb.co/SwLD7dTJ/Frame-16-6.png" />
+    <div class="fade-in" style="width: 419px; height: 89px; left: 750px; top: 388px; position: absolute; background: rgba(235, 234, 235, 0); border-radius: 19px; border: 2px #F5F5F5 solid"></div>
+    <div class="fade-in" style="width: 1320px; height: 83px; left: 300px; top: 387px; position: absolute; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #F5F5F5; font-size: 60px; font-family: IBM Plex Sans; font-weight: 400; line-height: 55.80px; word-wrap: break-word">Get Started</div>
+  </div>
+
+  <div class="page" style="height: 1320px; background: #F0F0F0">
+    <div class="scroll-reveal" style="width: 1936px; height: 920px; left: 0px; top: 0px; position: absolute; background: #F0F0F0"></div>
+    <div class="scroll-reveal" style="width: 344px; height: 131px; left: 796px; top: 679px; position: absolute; text-align: center; color: rgba(0, 0, 0, 0.80); font-size: 38px; font-family: IBM Plex Sans; font-weight: 400; line-height: 33.82px; word-wrap: break-word">Users that trust Everyaction with their money</div>
+    <div class="scroll-reveal" style="width: 344px; height: 131px; left: 1242px; top: 679px; position: absolute; text-align: center; color: rgba(0, 0, 0, 0.80); font-size: 38px; font-family: IBM Plex Sans; font-weight: 400; line-height: 33.82px; word-wrap: break-word">Most accurate exchange rates for all currencies</div>
+    <div class="scroll-reveal" style="width: 410px; height: 321px; left: 755px; top: 503px; position: absolute; background: rgba(217, 217, 217, 0); border-radius: 24px; border: 1px rgba(0, 0, 0, 0.90) solid"></div>
+    <div class="scroll-reveal" style="width: 410px; height: 321px; left: 301px; top: 503px; position: absolute; background: rgba(217, 217, 217, 0); border-radius: 24px; border: 1px rgba(0, 0, 0, 0.90) solid"></div>
+    <div class="scroll-reveal" style="width: 410px; height: 320px; left: 1209px; top: 504px; position: absolute; background: rgba(217, 217, 217, 0); border-radius: 24px; border: 1px rgba(0, 0, 0, 0.90) solid"></div>
+    <div class="scroll-reveal" style="width: 1320px; height: 348px; left: 301px; top: 85px; position: absolute; color: rgba(0, 0, 0, 0.80); font-size: 73px; font-family: IBM Plex Sans; font-weight: 400; line-height: 67.89px; letter-spacing: 1.46px; word-wrap: break-word">From dollars to dinars, francs to rupees, our global card is built to work across nearly every currency on Earth—giving you one seamless way to spend wherever life takes you.</div>
+    <div class="scroll-reveal" style="width: 425px; height: 118px; left: 301px; top: 536px; position: absolute; text-align: center; justify-content: flex-end; display: flex; flex-direction: column; color: rgba(0, 0, 0, 0.80); font-size: 130px; font-family: IBM Plex Sans; font-weight: 400; line-height: 109.20px; word-wrap: break-word">160+</div>
+    <div class="scroll-reveal" style="width: 344px; height: 131px; left: 340px; top: 679px; position: absolute; text-align: center; color: rgba(0, 0, 0, 0.80); font-size: 38px; font-family: IBM Plex Sans; font-weight: 400; line-height: 33.82px; word-wrap: break-word">Currencies, the world is always within your reach.</div>
+    <div class="scroll-reveal" style="width: 409px; height: 117px; left: 756px; top: 537px; position: absolute; text-align: center; justify-content: flex-end; display: flex; flex-direction: column; color: rgba(0, 0, 0, 0.80); font-size: 130px; font-family: IBM Plex Sans; font-weight: 400; line-height: 109.20px; word-wrap: break-word">25K+</div>
+    <div class="scroll-reveal" style="width: 410px; height: 117px; left: 1209px; top: 537px; position: absolute; text-align: center; justify-content: flex-end; display: flex; flex-direction: column; color: rgba(0, 0, 0, 0.80); font-size: 130px; font-family: IBM Plex Sans; font-weight: 400; line-height: 109.20px; letter-spacing: 27.30px; word-wrap: break-word">#1</div>
+  </div>
+
+  <div class="page" style="height: 1321px; background: #333333">
+    <div class="scroll-reveal glow-anim" style="width: 1920px; height: 556px; left: 0px; top: 364px; position: absolute"></div>
+    <div id="matrixSymbols" class="scroll-reveal" style="width: 1919px; height: 549px; left: -15px; top: 371px; position: absolute; text-align: center; background: radial-gradient(ellipse 25% 70% at 50% 100%, #468D7B 0%, rgba(70, 141, 123, 0) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; font-size: 60px; font-family: Inter; font-weight: 100; line-height: 67.86px; letter-spacing: 90.60px; word-wrap: break-word">֏₵₭€₿₣₸₤₹₼₢₩£₯฿₱₴₳$₾₪₮₧₶¥₥₫₲₠₨₷₰₺₦﷼元₻₽圓₩円₺₿₳₡₭₮€₴₯₾₹₫₤₸$₼₱₨₦₣₲₵₠₥₧₪₰₷฿֏₵₭€₿₣₸₤₹₼₢₩£₯฿₱₴₳$₾₪₮₧₶¥₥₫₲₠₨₷₰₺₦﷼元₻₽圓₩円₺₿₳₡₭₮€₴₯₾₹₫₤₸$₼₱₨₦₣₲₵₠₥₧₪₰₷฿₶₻₢₺₾₿֏₵₭€₿₣₸₤₹₼₢₩£₯฿₱₴₳$₾₪₮₧₶¥₥₫₲₠₨₷₰₺₦﷼元₻₽圓₩円₺₿₳₡₭₮€₴₯₾₹₫₤₸$₼₱₨₦₣₲₵₠₥₧₪₰₷฿₶₻₢₺₾₿₶₻₢₺₾₿</div>
+    <div class="scroll-reveal" style="width: 1320px; height: 348px; left: 301px; top: 92px; position: absolute"><span style="color: #F5F5F5; font-size: 130px; font-family: IBM Plex Sans; font-weight: 400; line-height: 120.90px; letter-spacing: 1.30px; word-wrap: break-word">Check </span><span style="color: #F5F5F5; font-size: 130px; font-family: IBM Plex Sans; font-weight: 400; line-height: 120.90px; letter-spacing: 1.30px; word-wrap: break-word">Yours</span></div>
+    <div class="scroll-reveal" style="width: 1318px; height: 176px; left: 300px; top: 261px; position: absolute; background: rgba(55, 102, 91, 0); border-radius: 35px; border: 1px #F5F5F5 solid"></div>
+    <div class="scroll-reveal" style="width: 348px; height: 46px; left: 363px; top: 272px; position: absolute; color: #F5F5F5; font-size: 38px; font-family: IBM Plex Sans; font-weight: 400; word-wrap: break-word">Send</div>
+    <div class="scroll-reveal" style="width: 348px; height: 85px; left: 363px; top: 319px; position: absolute; display: flex; align-items: center">
+      <input id="sendAmount" type="text" inputmode="numeric" maxlength="5" value="32230" style="width: 100%; background: transparent; border: none; outline: none; padding: 0; color: #F5F5F5; font-size: 90px; font-family: IBM Plex Sans; font-weight: 400" />
+    </div>
+    <div id="sendPicker" class="scroll-reveal currency-picker" style="width: 454px; height: 111px; left: 730px; top: 294px">
+      <button type="button" class="currency-trigger">
+        <img class="trigger-flag" src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@gh-pages/flags/et.svg" />
+        <span class="trigger-code">ETB</span>
+      </button>
+      <ul class="currency-list" hidden></ul>
+    </div>
+    <div class="scroll-reveal" style="width: 347px; height: 46px; left: 1023px; top: 272px; position: absolute; color: #F5F5F5; font-size: 38px; font-family: IBM Plex Sans; font-weight: 400; word-wrap: break-word">Recieve</div>
+    <div class="scroll-reveal" style="width: 347px; height: 85px; left: 1023px; top: 319px; position: absolute; justify-content: center; display: flex; flex-direction: column; overflow: hidden; white-space: nowrap; color: #F5F5F5; font-size: 90px; font-family: IBM Plex Sans; font-weight: 400; word-wrap: break-word"><span id="receiveAmount">75.41</span></div>
+    <div id="receivePicker" class="scroll-reveal currency-picker" style="width: 453px; height: 111px; left: 1390px; top: 294px">
+      <button type="button" class="currency-trigger">
+        <img class="trigger-flag" src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@gh-pages/flags/bh.svg" />
+        <span class="trigger-code">BHD</span>
+      </button>
+      <ul class="currency-list" hidden></ul>
+    </div>
+  </div>
+
+  <div class="page" style="height: 100vh; background: #F0F0F0">
+    <div id="cardsHeading" class="scroll-reveal" style="width: 1320px; height: 107px; left: 301px; top: 79px; position: absolute; color: #333333; font-size: 130px; font-family: IBM Plex Sans; font-weight: 400; line-height: 120.90px; letter-spacing: 1.30px; word-wrap: break-word">Your card</div>
+    <div id="cardsImages" class="scroll-reveal" style="position: absolute; left: 0px; top: 0px; width: 1920px; transform-origin: 50% 0%">
+      <img style="width: 352px; height: 571px; left: 1265px; top: 246px; position: absolute; border-radius: 20px" src="https://i.ibb.co/DH3HGZVt/Frame-16-3.png" />
+      <img style="width: 351px; height: 571px; left: 301px; top: 246px; position: absolute; border-radius: 20px" src="https://i.ibb.co/cSYD6prX/Frame-16-4.png" />
+      <img style="width: 351px; height: 571px; left: 786px; top: 246px; position: absolute; border-radius: 20px" src="https://i.ibb.co/SwLD7dTJ/Frame-16-6.png" />
+    </div>
+    <div id="cardsInfo" style="position: absolute; left: 0px; top: 0px; width: 1920px; opacity: 0">
+      <div style="width: 351px; left: 1266px; top: 0px; position: absolute; text-align: center">
+        <div style="color: #6B3039; font-size: 38px; font-family: IBM Plex Sans; font-weight: 400">World</div>
+        <div style="margin-top: 14px; color: #6B3039; font-size: 20px; font-family: IBM Plex Sans; font-weight: 400; line-height: 26px">Our most complete card, designed for those who want the world of money at their fingertips.</div>
+        <div style="margin: 20px auto 0; width: 180px; height: 56px; background: #6B3039; border-radius: 28px; display: flex; align-items: center; justify-content: center; color: #F0F0F0; font-size: 24px; font-family: IBM Plex Sans; font-weight: 400">Get Yours</div>
+      </div>
+      <div style="width: 351px; left: 301px; top: 0px; position: absolute; text-align: center">
+        <div style="color: #303633; font-size: 38px; font-family: IBM Plex Sans; font-weight: 400">Essential</div>
+        <div style="margin-top: 14px; color: #303633; font-size: 20px; font-family: IBM Plex Sans; font-weight: 400; line-height: 26px">Built for everyday spending, with the flexibility to move across currencies wherever you go.</div>
+        <div style="margin: 20px auto 0; width: 180px; height: 56px; background: #303633; border-radius: 28px; display: flex; align-items: center; justify-content: center; color: #F0F0F0; font-size: 24px; font-family: IBM Plex Sans; font-weight: 400">Get Yours</div>
+      </div>
+      <div style="width: 351px; left: 786px; top: 0px; position: absolute; text-align: center">
+        <div style="color: #245047; font-size: 38px; font-family: IBM Plex Sans; font-weight: 400">Global</div>
+        <div style="margin-top: 14px; color: #245047; font-size: 20px; font-family: IBM Plex Sans; font-weight: 400; line-height: 26px">More freedom for frequent travelers, with seamless access to currencies around the world.</div>
+        <div style="margin: 20px auto 0; width: 180px; height: 56px; background: #245047; border-radius: 28px; display: flex; align-items: center; justify-content: center; color: #F0F0F0; font-size: 24px; font-family: IBM Plex Sans; font-weight: 400">Get Yours</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height: 600px"></div>
+
+</div>
+
+<script>
+(function () {
+  const allPages = Array.from(document.querySelectorAll('.page'));
+  const pages = allPages.slice(1, -1);
+  const groups = pages.map(function (page) {
+    return {
+      page: page,
+      staticTop: page.offsetTop,
+      children: Array.from(page.querySelectorAll('.scroll-reveal'))
+    };
+  });
+
+  function update() {
+    const vh = window.innerHeight;
+    groups.forEach(function (group) {
+      const start = group.staticTop - vh;
+      const progress = Math.min(1, Math.max(0, (window.scrollY - start) / (vh * 0.85)));
+      const translate = (1 - progress) * 48;
+      group.children.forEach(function (child) {
+        child.style.opacity = progress;
+        child.style.transform = 'translateY(' + translate + 'px)';
+      });
+    });
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+(function () {
+  const allPages = document.querySelectorAll('.page');
+  const cardsPage = allPages[allPages.length - 1];
+  const heading = document.getElementById('cardsHeading');
+  const images = document.getElementById('cardsImages');
+  const info = document.getElementById('cardsInfo');
+  if (!cardsPage || !heading || !images || !info) return;
+
+  const DWELL = 600;
+  const TOP_PAD = 60;
+  const BOTTOM_PAD = 50;
+  const GAP = 16;
+  const IMAGE_NATURAL_TOP = 246;
+  const IMAGE_NATURAL_HEIGHT = 571;
+  const MIN_SCALE = 0.3;
+  const pageTop = cardsPage.offsetTop;
+
+  function update() {
+    const vh = window.innerHeight;
+    const entry = Math.min(1, Math.max(0, (window.scrollY - (pageTop - vh)) / (vh * 0.85)));
+    const dwell = Math.min(1, Math.max(0, (window.scrollY - pageTop) / DWELL));
+
+    if (entry < 1) {
+      const rise = (1 - entry) * 48;
+      heading.style.opacity = entry;
+      heading.style.transform = 'translateY(' + rise + 'px)';
+      images.style.opacity = entry;
+      images.style.transform = 'translateY(' + rise + 'px) scale(1)';
+      info.style.opacity = 0;
+      return;
+    }
+
+    heading.style.opacity = Math.max(0, 1 - dwell * 2);
+    heading.style.transform = 'translateY(' + (-dwell * 60) + 'px)';
+
+    const infoHeight = info.children[0].getBoundingClientRect().height || 220;
+    const available = vh - TOP_PAD - GAP - infoHeight - BOTTOM_PAD;
+    const targetScale = Math.max(MIN_SCALE, available / IMAGE_NATURAL_HEIGHT);
+    const scale = 1 - dwell * (1 - targetScale);
+
+    // transform-origin is the wrapper's own top (y=0), not the image's local top,
+    // so scaling alone drags the image toward y=0 — solve for the translateY that
+    // still lands the image's screen top exactly at the desired position.
+    const desiredImageTop = IMAGE_NATURAL_TOP + dwell * (TOP_PAD - IMAGE_NATURAL_TOP);
+    const translateY = desiredImageTop - IMAGE_NATURAL_TOP * scale;
+
+    images.style.opacity = 1;
+    images.style.transform = 'translateY(' + translateY + 'px) scale(' + scale + ')';
+
+    const infoOpacity = Math.max(0, Math.min(1, (dwell - 0.5) * 2));
+    const imagesScreenBottom = desiredImageTop + IMAGE_NATURAL_HEIGHT * scale;
+    const infoTop = imagesScreenBottom + GAP;
+    info.style.opacity = infoOpacity;
+    info.style.transform = 'translateY(' + infoTop + 'px)';
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+(function () {
+  const rates = {
+    USD: 1,
+    EUR: 0.92,
+    GBP: 0.79,
+    JPY: 149.50,
+    CNY: 7.24,
+    INR: 83.12,
+    AUD: 1.52,
+    CAD: 1.36,
+    ETB: 123.50,
+    BHD: 0.376,
+    RUB: 90.00,
+    UAH: 41.30,
+    KZT: 480.00,
+    BYN: 3.25
+  };
+  const flagCodes = {
+    USD: 'us', EUR: 'eu', GBP: 'gb', JPY: 'jp', CNY: 'cn',
+    INR: 'in', AUD: 'au', CAD: 'ca', ETB: 'et', BHD: 'bh',
+    RUB: 'ru', UAH: 'ua', KZT: 'kz', BYN: 'by'
+  };
+  const FLAG_BASE = 'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@gh-pages/flags/';
+
+  const sendAmount = document.getElementById('sendAmount');
+  const receiveAmount = document.getElementById('receiveAmount');
+
+  function buildPicker(rootId, initialCode, showFlags) {
+    const root = document.getElementById(rootId);
+    const trigger = root.querySelector('.currency-trigger');
+    const triggerFlag = trigger.querySelector('.trigger-flag');
+    const triggerCode = trigger.querySelector('.trigger-code');
+    const list = root.querySelector('.currency-list');
+
+    Object.keys(rates).forEach(function (code) {
+      const li = document.createElement('li');
+      if (showFlags) {
+        const img = document.createElement('img');
+        img.className = 'option-flag';
+        img.src = FLAG_BASE + flagCodes[code] + '.svg';
+        li.appendChild(img);
+      }
+      const span = document.createElement('span');
+      span.textContent = code;
+      li.appendChild(span);
+      li.addEventListener('click', function () {
+        select(code);
+        list.hidden = true;
+        convert();
+      });
+      list.appendChild(li);
+    });
+
+    function select(code) {
+      root.dataset.value = code;
+      if (showFlags && triggerFlag) triggerFlag.src = FLAG_BASE + flagCodes[code] + '.svg';
+      triggerCode.textContent = code;
+    }
+
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.querySelectorAll('.currency-list').forEach(function (l) { if (l !== list) l.hidden = true; });
+      list.hidden = !list.hidden;
+    });
+
+    select(initialCode);
+    return root;
+  }
+
+  const sendPicker = buildPicker('sendPicker', 'ETB', true);
+  const receivePicker = buildPicker('receivePicker', 'BHD', true);
+
+  document.addEventListener('click', function () {
+    document.querySelectorAll('.currency-list').forEach(function (l) { l.hidden = true; });
+  });
+
+  function formatReceive(value) {
+    const full = value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let digits = 0;
+    let out = '';
+    for (const ch of full) {
+      if (ch >= '0' && ch <= '9') {
+        if (digits >= 5) break;
+        digits++;
+      }
+      out += ch;
+    }
+    return out;
+  }
+
+  function convert() {
+    const raw = parseFloat(sendAmount.value.replace(/,/g, '')) || 0;
+    const fromCode = sendPicker.dataset.value;
+    const toCode = receivePicker.dataset.value;
+    const usd = raw / rates[fromCode];
+    const result = usd * rates[toCode];
+    receiveAmount.textContent = formatReceive(result);
+  }
+
+  sendAmount.addEventListener('input', function () {
+    sendAmount.value = sendAmount.value.replace(/[^0-9]/g, '').slice(0, 5);
+    convert();
+  });
+  sendAmount.addEventListener('blur', function () {
+    const raw = parseFloat(sendAmount.value.replace(/,/g, '')) || 0;
+    sendAmount.value = raw.toLocaleString();
+  });
+
+  convert();
+})();
+</script>
+</body>
+</html>
